@@ -1,6 +1,6 @@
 {
   "name": "pi-fold-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Display-only tool folding and adaptive split/unified diff rendering for Pi Coding Agent — preserves prompt metadata and offers a decoupled global decoration API.",
   "type": "module",
   "license": "MIT",

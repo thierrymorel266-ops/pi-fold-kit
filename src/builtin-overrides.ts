@@ -96,6 +96,7 @@ export function isOwnedByOtherExtension(
 export function registerBuiltInFoldOverrides(
   pi: ExtensionAPI,
   getConfig: () => FoldKitConfig,
+  cwd?: string,
 ): void {
   const allTools = typeof pi.getAllTools === "function" ? pi.getAllTools() : [];
   for (const [name, factory] of Object.entries(BUILT_IN_FACTORIES)) {
@@ -108,7 +109,7 @@ export function registerBuiltInFoldOverrides(
       continue;
     }
 
-    const bootstrap = factory(process.cwd() as never) as unknown as ToolDefinition;
+    const bootstrap = factory((cwd || process.cwd()) as never) as unknown as ToolDefinition;
     if (!assertPromptMetadata(name, bootstrap as unknown as ToolLike)) {
       continue;
     }
@@ -170,8 +171,7 @@ export function registerBuiltInFoldOverrides(
         const useFolded =
           cfg.enabled &&
           cfg.foldBuiltins &&
-          !isToolExcluded(cfg, name) &&
-          cfg.perTool[name]?.foldCall !== false;
+          !isToolExcluded(cfg, name);
         if (
           filePresentation &&
           canonicalRenderResult &&

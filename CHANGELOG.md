@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-10
+
+- Separate `perTool.<tool>.foldCall = false` from result folding so disabling call-header folding no longer disables folded `renderResult` output.
+- Propagate `ctx.cwd` from `session_start` to built-in tool definition factories.
+
 ## [0.1.0] - 2026-12-10
 
 - Initial public release of `pi-fold-kit`.

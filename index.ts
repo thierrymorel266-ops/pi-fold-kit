@@ -156,9 +156,9 @@ export default function foldKitExtension(pi: ExtensionAPI): void {
   const uninstallToolExecutionPatch = installToolExecutionComponentPatch(getConfig);
   foldApi = installFoldKitApi(getConfig);
 
-  pi.on("session_start", async () => {
+  pi.on("session_start", async (_event, ctx) => {
     syncConfigFromDisk();
-    registerBuiltInFoldOverrides(pi, getConfig);
+    registerBuiltInFoldOverrides(pi, getConfig, ctx?.cwd);
     disposeBashCallRendering();
   });
 

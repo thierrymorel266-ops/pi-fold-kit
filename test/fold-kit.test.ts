@@ -16,7 +16,11 @@ import {
   installFoldKitApi,
   uninstallFoldKitApi,
 } from "../src/decorate-api.ts";
-import { assertPromptMetadata, isOwnedByOtherExtension } from "../src/builtin-overrides.ts";
+import {
+  assertPromptMetadata,
+  isOwnedByOtherExtension,
+  registerBuiltInFoldOverrides,
+} from "../src/builtin-overrides.ts";
 import { resolveModeFor } from "../src/renderers.ts";
 import { DEFAULT_FOLD_KIT_CONFIG } from "../src/types.ts";
 import { parseDiff } from "../src/diff/diff-parse.ts";
@@ -99,6 +103,36 @@ describe("pi-fold-kit configuration and overrides", () => {
     assert.equal(isOwnedByOtherExtension(tools, "read"), false);
     assert.equal(isOwnedByOtherExtension(tools, "bash"), true);
     assert.equal(isOwnedByOtherExtension(tools, "grep"), false);
+  });
+
+  it("keeps result folding enabled when perTool.foldCall is false", () => {
+    const registered = new Map<string, { renderCall?: (...args: unknown[]) => unknown; renderResult?: (...args: unknown[]) => unknown }>();
+    const fakePi = {
+      getAllTools: () => [{ name: "read", sourceInfo: { source: "builtin" } }],
+      registerTool: (def: { name: string; renderCall?: (...args: unknown[]) => unknown; renderResult?: (...args: unknown[]) => unknown }) => {
+        registered.set(def.name, def);
+      },
+    };
+    const cfg = {
+      ...DEFAULT_FOLD_KIT_CONFIG,
+      perTool: { read: { foldCall: false, outputMode: "summary" as const } },
+    };
+    registerBuiltInFoldOverrides(fakePi as never, () => cfg, process.cwd());
+    const readTool = registered.get("read");
+    assert.ok(readTool?.renderCall && readTool?.renderResult);
+
+    const callComp = readTool.renderCall({ path: "README.md" }, PLAIN_THEME, { isPartial: false }) as { render(w: number): readonly string[] };
+    const callText = renderLinesText(callComp, 80);
+    assert.ok(callText.includes("README.md"));
+
+    const resComp = readTool.renderResult(
+      { content: [{ type: "text", text: "alpha\nbeta\ngamma" }] },
+      { expanded: false, isPartial: false },
+      PLAIN_THEME,
+      { args: { path: "README.md" }, isError: false },
+    ) as { render(w: number): readonly string[] };
+    const resText = renderLinesText(resComp, 80);
+    assert.ok(resText.includes("3 lines"), `expected summary line count, got: ${resText}`);
   });
 });
 
