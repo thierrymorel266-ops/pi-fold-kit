@@ -1,0 +1,68 @@
+{
+  "name": "pi-fold-kit",
+  "version": "0.1.0",
+  "description": "Display-only tool folding and adaptive split/unified diff rendering for Pi Coding Agent — preserves prompt metadata and offers a decoupled global decoration API.",
+  "type": "module",
+  "license": "MIT",
+  "author": "thierrymorel266-ops",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thierrymorel266-ops/pi-fold-kit.git"
+  },
+  "homepage": "https://github.com/thierrymorel266-ops/pi-fold-kit#readme",
+  "bugs": {
+    "url": "https://github.com/thierrymorel266-ops/pi-fold-kit/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "pi-coding-agent",
+    "pi-tui",
+    "tool-folding",
+    "diff",
+    "compact"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "config",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/test.mjs",
+    "verify": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@earendil-works/pi-tui": "^1.8.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}

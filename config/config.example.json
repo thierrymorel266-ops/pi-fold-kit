@@ -1,0 +1,27 @@
+{
+  "$schema": "./config.schema.json",
+  "enabled": true,
+  "foldBuiltins": true,
+  "compactPadding": true,
+  "showExpandHint": true,
+  "previewLines": 8,
+  "diffViewMode": "auto",
+  "diffIndicatorMode": "bars",
+  "diffSplitMinWidth": 120,
+  "diffCollapsedLines": 24,
+  "diffWordWrap": true,
+  "expandedPreviewMaxLines": 4000,
+  "categories": {
+    "read": "summary",
+    "search": "count",
+    "bash": "summary",
+    "edit": "summary",
+    "custom": "summary",
+    "mcp": "summary"
+  },
+  "perTool": {
+    "web_search": { "outputMode": "summary" }
+  },
+  "excludedTools": [],
+  "debugLogPath": ""
+}

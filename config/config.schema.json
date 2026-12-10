@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "./config.schema.json",
+  "title": "pi-fold-kit config",
+  "description": "Display-only tool folding config. Unknown keys are ignored during normalization.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enabled": { "type": "boolean" },
+    "foldBuiltins": { "type": "boolean" },
+    "compactPadding": { "type": "boolean" },
+    "showExpandHint": { "type": "boolean" },
+    "diffWordWrap": { "type": "boolean" },
+    "previewLines": { "type": "integer", "minimum": 0 },
+    "diffSplitMinWidth": { "type": "integer", "minimum": 0 },
+    "diffCollapsedLines": { "type": "integer", "minimum": 0 },
+    "expandedPreviewMaxLines": { "type": "integer", "minimum": 0 },
+    "diffViewMode": { "enum": ["auto", "split", "unified"] },
+    "diffIndicatorMode": { "enum": ["bars", "classic", "none"] },
+    "categories": {
+      "type": "object",
+      "additionalProperties": { "enum": ["inline", "summary", "preview", "count", "none"] },
+      "properties": {
+        "read": { "enum": ["inline", "summary", "preview", "count", "none"] },
+        "search": { "enum": ["inline", "summary", "preview", "count", "none"] },
+        "bash": { "enum": ["inline", "summary", "preview", "count", "none"] },
+        "edit": { "enum": ["inline", "summary", "preview", "count", "none"] },
+        "custom": { "enum": ["inline", "summary", "preview", "count", "none"] },
+        "mcp": { "enum": ["inline", "summary", "preview", "count", "none"] }
+      }
+    },
+    "perTool": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "outputMode": { "enum": ["inline", "summary", "preview", "count", "none"] },
+          "foldCall": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "excludedTools": { "type": "array", "items": { "type": "string" } },
+    "debugLogPath": { "type": "string" }
+  }
+}
